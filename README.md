@@ -1,6 +1,10 @@
 # dexlib-oxide
 
+**简体中文** | [English](README_EN.md)
+
 > 纯 Rust 实现的 DEX（Dalvik Executable）文件解析、修改、写入库。
+>
+> **作者：ALBA**
 >
 > **玩了几年dexlib2了 用rust重构一下 这款工具我自己的项目也在使用**
 
@@ -43,7 +47,7 @@ src/
 
 ```toml
 [dependencies]
-dexlib-oxide = { git = "https://github.com/Alba-Xy/dexlib-oxide" }
+dexlib-oxide = { git = "https://github.com/Fontaris/dexlib-oxide" }
 ```
 
 ### 解析 DEX 文件

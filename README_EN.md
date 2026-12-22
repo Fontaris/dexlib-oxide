@@ -1,8 +1,12 @@
 # dexlib-oxide
 
+[简体中文](README.md) | **English**
+
 > A pure Rust library for DEX (Dalvik Executable) file parsing, modification, and writing.
 >
 > **Author: ALBA**
+>
+> After several years of working with dexlib2, I wanted to rebuild it in Rust. I also use this tool in my own projects.
 
 ---
 
@@ -12,9 +16,9 @@
 
 ### Features
 
-- **Parsing** — Complete DEX file structure parsing from raw bytes
+- **Parsing** — Parse the complete DEX file structure from raw bytes (Header, String/Type/Proto/Field/Method IDs, Class Defs, Code Items)
 - **Instruction Decoding** — All 256 Dalvik opcodes across Format10x through Format51l
-- **Rewriting** — Instruction-level modification via Rewriter pattern
+- **Rewriting** — Instruction-level modification via the Rewriter pattern (replace references to strings, methods, fields, and more)
 - **Writing** — DexPool collector + sorting + serialization with SHA-1 and Adler32
 - **Smali** — Built-in Smali assembler (Smali text → DEX)
 - **Immutable/Mutable** — Full immutable data structures + MutableMethodImplementation builder
@@ -39,9 +43,11 @@ src/
 
 ### Add Dependency
 
+In `Cargo.toml`:
+
 ```toml
 [dependencies]
-dexlib-oxide = { git = "https://github.com/Alba-Xy/dexlib-oxide" }
+dexlib-oxide = { git = "https://github.com/Fontaris/dexlib-oxide" }
 ```
 
 ### Parse a DEX File
@@ -84,15 +90,18 @@ struct StringReplacer { old_str: String, new_str: String }
 
 impl RewriterModule for StringReplacer {
     fn rewrite_instruction(&self, instr: &dyn Instruction) -> Box<dyn Instruction> {
+        // Implement the desired instruction rewrite here (string, method, or field references).
         instr.clone_boxed()
     }
 }
 
+// Rewrite DEX
 let rewriter = DexRewriter::new(&StringReplacer {
     old_str: "hello".into(), new_str: "world".into(),
 });
 let rewritten = rewriter.rewrite_dex_file(&dex);
 
+// Write the rewritten DEX
 let mut pool = DexPool::new(dex.opcodes());
 for class in rewritten.classes() {
     pool.intern_class(class);
